@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRO ALFA TEAM D.O.O. | Savremene voćarske plantaže</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #111827;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(243, 244, 246, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            font-size: 14px;
+        }
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #f9fafb;
+        }
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+        }
+        .nav-links a {
+            position: relative;
+            padding-bottom: 4px;
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.2s ease;
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #16a34a;
+            transition: width 0.25s ease;
+        }
+        .nav-links a:hover {
+            color: #111827;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+        .btn-primary {
+            background: #16a34a;
+            color: #f9fafb;
+            box-shadow: 0 10px 22px rgba(22, 163, 74, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 30px rgba(22, 163, 74, 0.32);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: #111827;
+            border-color: #d1d5db;
+        }
+        .btn-ghost:hover {
+            background: #e5e7eb;
+        }
+        .section {
+            padding: 80px 20px;
+        }
+        .section-gray {
+            background: #f9fafb;
+        }
+        .section-soft {
+            background: #eef2ff;
+        }
+        .section-muted {
+            background: #111827;
+            color: #f9fafb;
+        }
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        .section-kicker {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .section-title {
+            font-size: 30px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        .section-subtitle {
+            font-size: 15px;
+            color: #4b5563;
+            max-width: 540px;
+        }
+        .section-title.light {
+            color: #f9fafb;
+        }
+        .section-subtitle.light {
+            color: #e5e7eb;
+        }
+        .hero {
+            position: relative;
+            padding: 90px 20px 80px 20px;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.85)), url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            color: #f9fafb;
+        }
+        .hero-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #d1fae5;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .hero-title {
+            font-size: 40px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .hero-highlight {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(22, 163, 74, 0.14);
+            font-size: 12px;
+            color: #bbf7d0;
+            margin-bottom: 10px;
+        }
+        .hero-lead {
+            font-size: 15px;
+            max-width: 520px;
+            color: #e5e7eb;
+            margin-bottom: 26px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-meta-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #16a34a;
+        }
+        .hero-image-wrap {
+            position: relative;
+            background: rgba(15, 23, 42, 0.92);
+            border-radius: 26px;
+            padding: 26px 26px 32px 26px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+        }
+        .hero-tag {
+            position: absolute;
+            top: 20px;
+            left: 24px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.18);
+            font-size: 11px;
+            color: #a5f3fc;
+        }
+        .hero-badge {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            padding: 10px 14px;
+            border-radius: 16px;
+            background: rgba(17, 24, 39, 0.96);
+            font-size: 11px;
+            color: #e5e7eb;
+        }
+        .hero-badge strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        .hero-orchard {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(55, 65, 81, 0.7);
+        }
+        .hero-orchard-inner {
+            background: radial-gradient(circle at top, #16a34a 0, #111827 52%);
+            padding: 40px 26px 30px 26px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 26px;
+        }
+        .hero-orchard-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #ecfdf5;
+        }
+        .hero-orchard-text {
+            font-size: 13px;
+            color: #e5e7eb;
+            max-width: 260px;
+        }
+        .hero-orchard-tag {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #bbf7d0;
+            margin-bottom: 12px;
+        }
+        .hero-orchard-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .hero-orchard-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #e5e7eb;
+        }
+        .hero-orchard-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+            font-size: 11px;
+        }
+        .hero-orchard-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: #bbf7d0;
+        }
+        .grid-two {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 60px;
+            align-items: center;
+        }
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px 22px 24px 22px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+        }
+        .card-soft {
+            background: #f9fafb;
+            border-radius: 22px;
+            padding: 22px 22px 24px 22px;
+        }
+        .card-dark {
+            background: #111827;
+            color: #f9fafb;
+            border-radius: 22px;
+            padding: 22px 22px 24px 22px;
+        }
+        .card-kicker {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .card-title {
+            font-size: 17px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .card-text {
+            font-size: 14px;
+            color: #4b5563;
+        }
+        .card-text.light {
+            color: #d1d5db;
+        }
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #e5e7eb;
+            font-size: 11px;
+            color: #374151;
+        }
+        .pill-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .pill-outline {
+            border-radius: 999px;
+            padding: 6px 12px;
+            border: 1px dashed #9ca3af;
+            font-size: 11px;
+            color: #4b5563;
+        }
+        .badge-tiny {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 52px;
+            align-items: flex-start;
+        }
+        .about-text {
+            font-size: 14px;
+            color: #4b5563;
+            margin-top: 18px;
+            display: grid;
+            gap: 12px;
+        }
+        .about-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .about-metric {
+            background: #f9fafb;
+            padding: 14px 16px;
+            border-radius: 18px;
+        }
+        .about-metric span {
+            display: block;
+        }
+        .about-metric-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #16a34a;
+        }
+        .about-metric-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        .about-image-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        }
+        .about-image-inner {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+        }
+        .about-image-inner img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .about-overlay {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #ecfdf5;
+        }
+        .about-overlay span strong {
+            display: block;
+            font-size: 13px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+            margin-top: 36px;
+        }
+        .benefit-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .benefit-badge-dark {
+            background: rgba(15, 23, 42, 0.9);
+            color: #bbf7d0;
+        }
+        .benefit-title {
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .benefit-text {
+            font-size: 13px;
+            color: #4b5563;
+        }
+        .benefit-text.light {
+            color: #d1d5db;
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            position: relative;
+        }
+        .process-step {
+            position: relative;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 20px 18px 22px 18px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+        }
+        .process-step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #16a34a;
+            color: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .process-step-title {
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .process-step-text {
+            font-size: 13px;
+            color: #4b5563;
+        }
+        .process-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 2px;
+            background: linear-gradient(to right, #bbf7d0, #16a34a);
+        }
+        .process-arrow.first {
+            left: calc(33.333% - 18px);
+        }
+        .process-arrow.second {
+            left: calc(66.666% - 18px);
+        }
+        .process-arrow::after {
+            content: "";
+            position: absolute;
+            right: -5px;
+            top: -4px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent #16a34a;
+        }
+        .mission-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 44px;
+            align-items: center;
+        }
+        .mission-points {
+            margin-top: 22px;
+            display: grid;
+            gap: 14px;
+        }
+        .mission-point {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .mission-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: rgba(22, 163, 74, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #16a34a;
+            flex-shrink: 0;
+        }
+        .mission-text {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .mission-highlight {
+            border-radius: 22px;
+            padding: 20px 22px;
+            background: rgba(30, 64, 175, 0.55);
+        }
+        .mission-highlight-title {
+            font-size: 15px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .mission-highlight-text {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+            gap: 40px;
+            margin-top: 34px;
+        }
+        .blog-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .blog-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px 16px 18px 16px;
+            display: grid;
+            gap: 6px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+        }
+        .blog-tag {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .blog-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .blog-text {
+            font-size: 12px;
+            color: #4b5563;
+        }
+        .blog-link {
+            margin-top: 4px;
+            font-size: 11px;
+            color: #16a34a;
+        }
+        .blog-feature {
+            border-radius: 20px;
+            padding: 20px 20px 22px 20px;
+            background: #111827;
+            color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .blog-feature-title {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+        .blog-feature-text {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .blog-feature-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 48px;
+            align-items: flex-start;
+        }
+        .contact-points {
+            margin-top: 18px;
+            display: grid;
+            gap: 10px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        .contact-points span {
+            display: inline-flex;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #e5e7eb;
+            font-size: 12px;
+        }
+        .contact-actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .contact-info-card {
+            background: #111827;
+            color: #f9fafb;
+            border-radius: 22px;
+            padding: 20px 22px 22px 22px;
+            display: grid;
+            gap: 10px;
+        }
+        .contact-info-item {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .contact-label {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+        .contact-link {
+            color: #a5b4fc;
+        }
+        footer {
+            background: #020617;
+            color: #9ca3af;
+            padding: 28px 20px 30px 20px;
+        }
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .footer-brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .footer-brand span {
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+        .footer-pill {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            background: #0b1120;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+            z-index: 80;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-panel {
+            background: #ffffff;
+            border-radius: 26px;
+            max-width: 480px;
+            width: 100%;
+            padding: 26px 26px 24px 26px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.3);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .modal-subtitle {
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+        .modal-close {
+            border: none;
+            background: #f3f4f6;
+            border-radius: 999px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #4b5563;
+            transition: background-color 0.18s ease;
+        }
+        .modal-close:hover {
+            background: #e5e7eb;
+        }
+        .form-grid {
+            display: grid;
+            gap: 12px;
+        }
+        .field-label {
+            font-size: 12px;
+            color: #374151;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .field-input,
+        .field-textarea,
+        .field-select {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            padding: 9px 11px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            background: #f9fafb;
+        }
+        .field-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .field-input:focus,
+        .field-textarea:focus,
+        .field-select:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.35);
+            background: #ffffff;
+        }
+        .field-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .field-help {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .field-checkbox-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            margin-top: 4px;
+        }
+        .field-checkbox-row input {
+            margin-top: 2px;
+        }
+        .modal-footer {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .modal-footer span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .modal-success-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #16a34a;
+            margin-bottom: 10px;
+        }
+        .modal-success-text {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+        .modal-success-subtext {
+            font-size: 12px;
+            color: #6b7280;
+        }
+        @media (max-width: 980px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .hero {
+                padding-top: 80px;
+            }
+            .hero-orchard-inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .grid-two {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .mission-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .blog-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .contact-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+            }
+        }
+        @media (max-width: 900px) {
+            .grid-three {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .benefits-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .process-steps {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .process-arrow {
+                display: none;
+            }
+            .blog-list {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .section {
+                padding: 60px 16px;
+            }
+            .hero {
+                padding: 70px 16px 60px 16px;
+            }
+            .grid-three {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .benefits-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .nav-container {
+                padding-inline: 16px;
+            }
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-logo">A</div>
+                <span>AGRO ALFA TEAM</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#hero">Naslovna</a>
+                <a href="#about">Ko smo mi</a>
+                <a href="#services">Plantaže</a>
+                <a href="#benefits">Zašto mi</a>
+                <a href="#process">Naš proces</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-ghost open-contact">Pošalji upit</button>
+                <button class="btn btn-primary" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">Pogledaj usluge</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-eyebrow">Sombor, voćarske plantaže nove generacije</div>
+                    <div class="hero-highlight">Od prve sadnice do berbe spremne za izvoz</div>
+                    <h1 class="hero-title">Precizno voćarstvo koje pretvara hektare u stabilan prinos</h1>
+                    <p class="hero-lead">AGRO ALFA TEAM D.O.O. upravlja savremenim zasadima jabuke, kruške, šljive i jezgrastog voća u Bačkoj. Kombinujemo terensko iskustvo i digitalno praćenje kako bismo voćnjacima obezbedili vodu, hranu i zaštitu u pravom danu, ne samo u prosečnim sezonama, već i u godinama sa klimatskim ekstremima.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">Upoznaj naš tim</button>
+                        <button class="btn btn-ghost open-contact">Zatraži plan za svoj voćnjak</button>
+                    </div>
+                    <div class="hero-meta">
+                        <span><span class="hero-meta-dot"></span> Više od 40 ha intenzivnih zasada pod upravljanjem</span>
+                        <span><span class="hero-meta-dot"></span> Sertifikovani protokoli zaštite i đubrenja</span>
+                        <span><span class="hero-meta-dot"></span> Fokus na dugoročnim ugovorima i sigurnoj isporuci</span>
+                    </div>
+                </div>
+                <div class="hero-image-wrap">
+                    <div class="hero-tag">Aktivni monitoring u realnom vremenu</div>
+                    <div class="hero-orchard">
+                        <div class="hero-orchard-inner">
+                            <div>
+                                <div class="hero-orchard-tag">Model plantaže</div>
+                                <div class="hero-orchard-title">Intenzivni zasad jabuke u Somboru</div>
+                                <p class="hero-orchard-text">Naš referentni voćnjak sa gustim sklopom, protivgradnim mrežama i kap po kap sistemom pokazuje kako precizno upravljanje vodom i ishranom donosi ujednačen plod i bolju otkupnu cenu svake sezone.</p>
+                            </div>
+                            <div class="hero-orchard-stats">
+                                <div class="hero-orchard-stat">
+                                    <span class="hero-orchard-pill">Prosečan prinos po ha</span>
+                                    <span class="hero-orchard-number">55 t</span>
+                                </div>
+                                <div class="hero-orchard-stat">
+                                    <span class="hero-orchard-pill">Smanjena potrošnja vode</span>
+                                    <span class="hero-orchard-number">-28%</span>
+                                </div>
+                                <div class="hero-orchard-stat">
+                                    <span class="hero-orchard-pill">Stabilni ugovori isporuke</span>
+                                    <span class="hero-orchard-number">5+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-badge">
+                        <strong>Plantaže sa potpisom</strong>
+                        <span>AGRO ALFA TEAM brine da svaka sadnica postane rodno stablo sa jasnim ciljem: zdrav plod, stabilan kupac i zadovoljni partneri.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="section section-gray">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <div class="section-kicker">Iza svakog voćnjaka stoji tim</div>
+                        <h2 class="section-title">Porodični pristup, profesionalna organizacija zasada</h2>
+                        <p class="section-subtitle">AGRO ALFA TEAM D.O.O. iz Sombora nastao je iz želje da se tradicionalno voćarstvo podigne na nivo preciznog, planiranog i merljivog biznisa. Ne gledamo na voćnjak kao na skup stabala, već kao na investiciju koja mora da donese stabilan prihod tokom više decenija.</p>
+                        <div class="about-text">
+                            <p>Na terenu smo tokom cele godine, od izbora podloge i sortimenta, preko pripreme zemljišta i sadnje, do rukovođenja rezidbom, zaštitom i berbom. Svaka odluka se donosi na osnovu agrohemijskih analiza, meteoroloških podataka i vizuelnih pregleda, a zatim se beleži u digitalne dnevnike.</p>
+                            <p>Poslujemo kao partner proizvođačima, investitorima i otkupljivačima: planiramo zasade prema ciljnom tržištu, rokovima isporuke i traženom kalibru, a ne samo prema lepom izgledu parcele. Naša snaga je u tome što preuzimamo operativni deo posla, dok vlasnik zemljišta dobija transparentan uvid u svaki uložen dinar i svaku odrađenu operaciju.</p>
+                            <p>Radimo isključivo sa dokazanim sadnim materijalom i preporukama sertifikovanih proizvođača, uz jasan plan obnove zasada kada produktivnost počne da opada. Na taj način voćnjaci pod našom brigom ne stare, već se strateški podmlađuju i prilagođavaju novim zahtevima tržišta.</p>
+                            <p>Verujemo u održivo voćarstvo: smanjujemo nepotrebne tretmane, pratimo pojavu bolesti i štetočina, i koristimo ciljani pristup zaštiti kako bismo očuvali tlo, vodu i zdravlje ljudi koji rade u voćnjaku.</p>
+                        </div>
+                        <div class="about-metrics">
+                            <div class="about-metric">
+                                <span class="about-metric-value">40+ ha</span>
+                                <span class="about-metric-label">zasada pod našim nadzorom u okolini Sombora</span>
+                            </div>
+                            <div class="about-metric">
+                                <span class="about-metric-value">2+ god</span>
+                                <span class="about-metric-label">iskustva u voćarstvu i organizaciji sezonskih radova</span>
+                            </div>
+                            <div class="about-metric">
+                                <span class="about-metric-value">4 kulture</span>
+                                <span class="about-metric-label">jabuka, kruška, šljiva i jezgrasto voće kao glavne grupe</span>
+                            </div>
+                            <div class="about-metric">
+                                <span class="about-metric-value">98%</span>
+                                <span class="about-metric-label">planiranih agrotehničkih mera izvedeno u optimalnom roku</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image-wrap">
+                        <div class="about-image-inner">
+                            <img src="main1.jpg" alt="Redovi stabala u savremenom voćnjaku">
+                        </div>
+                        <div class="about-overlay">
+                            <span>
+                                <strong>SIKARSKI PUT BB, Sombor</strong>
+                                Voćnjaci organizovani u blokove sa jasnim planom navodnjavanja i izvoza.
+                            </span>
+                            <span class="badge-tiny">Sezona posmatranja 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-kicker">Naše specijalizovane usluge</div>
+                <h2 class="section-title">Plantaže koje rastu sa vašim ambicijama</h2>
+                <p class="section-subtitle">Fokusirani smo na voćarske kulture sa dokazanim potencijalom u našem regionu. Svaka usluga je osmišljena tako da obuhvati kompletan ciklus – od prvog plana zasadivanja do sigurnog plasmana ploda.</p>
+                <div class="grid-three">
+                    <div class="card">
+                        <div class="card-kicker">Upravljanje zasadima jabuke i kruške</div>
+                        <h3 class="card-title">Projektovanje i vođenje intenzivnih zasada</h3>
+                        <p class="card-text">Planiramo gustinu sadnje, sistem naslona, protivgradne mreže i navodnjavanje prema sorti, tipu zemljišta i ciljnom prinosu. Tokom vegetacije upravljamo rezidbom, proređivanjem plodova i zaštitom u skladu sa fenofazama. Na kraju sezone analiziramo rezultate i prilagođavamo plan za sledeću godinu kako bi voćnjak svake godine bio efikasniji.</p>
+                        <div class="pill-list">
+                            <span class="pill pill-green">Intenzivni i poluintenzivni zasadi</span>
+                            <span class="pill">Plan rezidbe po blokovima</span>
+                            <span class="pill-outline">Saveti za odabir sortimenta</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-kicker">Jezgrasto voće</div>
+                        <h3 class="card-title">Orah i lešnik kao dugoročna investicija</h3>
+                        <p class="card-text">Za vlasnike parcela koji razmišljaju dugoročno kreiramo projekte zasada oraha i lešnika, sa pažljivo odabranim sortama za prerađivačku industriju i izvoz. Pratimo razvoj stabala od sadnje do pune rodnosti, uz poseban fokus na formiranje krošnje i balansiranje opterećenja plodom. Naš cilj je da svaki hektar jezgrastog voća postane pouzdan izvor prihoda, a ne neizvesni eksperiment.</p>
+                        <div class="pill-list">
+                            <span class="pill pill-green">Analiza lokacije i zemljišta</span>
+                            <span class="pill">Plan ulaganja po fazama razvoja</span>
+                            <span class="pill">Program zaštite sa manjim brojem tretmana</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-kicker">Operativno upravljanje i logistika</div>
+                        <h3 class="card-title">Koordinacija sezonskih radova i berbe</h3>
+                        <p class="card-text">Preuzimamo organizaciju radne snage, raspored mašinskih operacija i termin berbe na nivou bloka zasada. Uz pomoć meteoroloških prognoza i procene zrelosti ploda, definišemo optimalne dane berbe po sortama. Rezultat su ujednačeni paletirani proizvodi, manji gubici i sigurniji prihvat robe u hladnjači ili kod otkupljivača.</p>
+                        <div class="pill-list">
+                            <span class="pill pill-green">Plan berbe i prijema robe</span>
+                            <span class="pill">Digitalni dnevnici radova</span>
+                            <span class="pill-outline">Transparentno izveštavanje vlasnika</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="benefits" class="section section-soft">
+            <div class="container">
+                <div class="section-kicker">Zašto proizvođači biraju upravo nas</div>
+                <h2 class="section-title">Prednosti saradnje sa AGRO ALFA TEAM</h2>
+                <p class="section-subtitle">Naš zadatak nije da imamo još jedan voćnjak više, već da svaki voćnjak koji vodimo bude efikasniji, stabilniji i bezbedniji za ljude koji u njemu rade.</p>
+                <div class="benefits-grid">
+                    <div class="card-soft">
+                        <div class="benefit-badge">①</div>
+                        <h3 class="benefit-title">Plan koji počinje od tržišta, ne od broja sadnica</h3>
+                        <p class="benefit-text">Pre nego što ijedno stablo bude posađeno, zajedno definišemo koji kupac i koja hladnjača su cilj za planirani rod. Na osnovu traženog kalibra, termina berbe i zahteva za sortiment, pravimo projekat zasada sa jasnom računicom troškova i očekivanog povraćaja investicije.</p>
+                    </div>
+                    <div class="card-soft">
+                        <div class="benefit-badge">②</div>
+                        <h3 class="benefit-title">Precizno vođenje tokom cele sezone</h3>
+                        <p class="benefit-text">Svaki voćnjak pod našim nadzorom ima definisan godišnji kalendar agrotehničkih mera, a svaki odrađeni posao se evidentira kroz digitalne zapise. Tako vlasnik zemljišta u svakom trenutku zna šta je urađeno, koliko je koštalo i kakav efekat ima na prinos i kvalitet ploda.</p>
+                    </div>
+                    <div class="card-soft">
+                        <div class="benefit-badge">③</div>
+                        <h3 class="benefit-title">Održivo upravljanje vodom, zemljištem i zaštitom</h3>
+                        <p class="benefit-text">Korišćenjem senzornih i meteoroloških podataka izbegavamo nepotrebno navodnjavanje, prevelike doze đubriva i prečesto prskanje. Time čuvamo strukturu zemljišta, smanjujemo troškove i gradimo voćnjake koji će biti produktivni i za sledeće generacije.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="mission" class="section section-muted">
+            <div class="container">
+                <div class="mission-grid">
+                    <div>
+                        <div class="section-kicker">Naša misija i pogled unapred</div>
+                        <h2 class="section-title light">Voćnjaci koji poštuju prirodu, ali slušaju podatke</h2>
+                        <p class="section-subtitle light">AGRO ALFA TEAM je nastao iz ideje da se voćarstvo u Bačkoj prilagodi novim klimatskim uslovima i sve strožim zahtevima tržišta. Ne verujemo u prečice, već u preciznu pripremu i disciplinu u sezoni.</p>
+                        <div class="mission-points">
+                            <div class="mission-point">
+                                <div class="mission-icon">🌱</div>
+                                <p class="mission-text">Podstičemo sadnju kultura i sorti koje imaju perspektivu u narednoj deceniji, umesto kratkoročnih trendova. Oslanjamo se na iskustvo, rezultate na terenu i preporuke stručnih institucija.</p>
+                            </div>
+                            <div class="mission-point">
+                                <div class="mission-icon">💧</div>
+                                <p class="mission-text">U svakom projektu planiramo pametno navodnjavanje: optimizujemo broj zalivnih normi, biramo opremu koja može da izdrži više sezona i obučavamo radnike kako da sistem koriste bez gubitaka.</p>
+                            </div>
+                            <div class="mission-point">
+                                <div class="mission-icon">🤝</div>
+                                <p class="mission-text">Gradimo timove koji spoje znanje vlasnika zemljišta, naših inženjera i sezonskih radnika. Kada svako zna svoju ulogu, voćnjak funkcioniše kao dobro organizovana proizvodnja, ne kao ad hoc radovi pred kišu.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mission-highlight">
+                        <div class="mission-highlight-title">Naš cilj za svaku novu sezonu</div>
+                        <p class="mission-highlight-text">Da svaki voćnjak pod našim vođenjem ima jasan plan ulaganja, merljiv rast prinosa i kraće vreme od berbe do isporuke. Ako tražite partnera koji će voćarstvo tretirati kao ozbiljan posao, a ne kao sezonsku obavezu, na pravom ste mestu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="process" class="section section-gray">
+            <div class="container">
+                <div class="section-kicker">Kako izgleda saradnja</div>
+                <h2 class="section-title">Naš proces u tri jasna koraka</h2>
+                <p class="section-subtitle">Bilo da krećete u novi zasad ili želite da postojeći voćnjak bude uređeniji i profitabilniji, prolazimo kroz isti proces. On obezbeđuje da svi znamo šta radimo, zašto i kojim redosledom.</p>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="process-step-number">1</div>
+                        <h3 class="process-step-title">Analiza parcele i postojećeg stanja</h3>
+                        <p class="process-step-text">Počinjemo obilaskom terena: gledamo nagib, tip zemljišta, dostupnost vode, pristupne puteve i okolne zasade. Zatim radimo osnovne analize zemljišta i prikupljamo podatke o dosadašnjem načinu gajenja. Na osnovu toga predlažemo realan plan ulaganja i očekivanog prinosa kroz više godina.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step-number">2</div>
+                        <h3 class="process-step-title">Projektovanje zasada i operativni kalendar</h3>
+                        <p class="process-step-text">Definišemo raspored kultura i blokova, sistem naslona i navodnjavanja, kao i dinamiku nabavke sadnog materijala. Zatim pripremamo godišnji operativni kalendar: od pripreme zemljišta, preko sadnje i rezidbe, do zaštite i berbe, sa okvirnim rokovima i potrebnim brojem radnih sati.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step-number">3</div>
+                        <h3 class="process-step-title">Vođenje sezone i izveštavanje</h3>
+                        <p class="process-step-text">Na terenu koordiniramo radnu snagu, odlučujemo o tačnom trenutku tretmana i navodnjavanja, i pratimo razvoj ploda po blokovima. Vlasnik zemljišta dobija periodične izveštaje o izvršenim poslovima, utrošku sredstava i proceni prinosa, a posle berbe radimo zajedničku analizu sezone.</p>
+                    </div>
+                    <div class="process-arrow first"></div>
+                    <div class="process-arrow second"></div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-kicker">Priče iz voćnjaka</div>
+                <h2 class="section-title">Dnevnik sezona i konkretni rezultati</h2>
+                <p class="section-subtitle">Naš rad se najbolje vidi kroz promene koje se dešavaju u zasadu tokom nekoliko godina. Beležimo ključne trenutke i odluke koje su napravile razliku između prosečne i iznadprosečne sezone.</p>
+                <div class="blog-grid">
+                    <div class="blog-feature">
+                        <div>
+                            <div class="card-kicker">Studija slučaja</div>
+                            <h3 class="blog-feature-title">Jabuke sa problematičnim prvim spratovima pretvorene u ujednačen zasad</h3>
+                            <p class="blog-feature-text">Na parceli gde je vetar godinama pravio štetu na prvom redu, promenili smo orijentaciju novih redova, ojačali naslon i uveli precizniju rezidbu. Za tri sezone razlika u prinosu između prvog i poslednjeg reda svedena je na minimum, a otkupljivač je prihvatio ceo zasad kao jednog partnera.</p>
+                        </div>
+                        <div class="blog-feature-meta">
+                            <span>3 sezone merenja</span>
+                            <span>+17% ukupnog prinosa</span>
+                            <span>stabilniji kalibar ploda</span>
+                        </div>
+                    </div>
+                    <div class="blog-list">
+                        <article class="blog-card">
+                            <span class="blog-tag">Šljiva</span>
+                            <h4 class="blog-title">Precizno navodnjavanje u godini sa malo padavina</h4>
+                            <p class="blog-text">U zasadu šljive kod Sombora, smanjen broj zalivnih normi, ali uz bolji raspored, doveo je do ploda bez pucanja i boljeg sadržaja suve materije.</p>
+                            <span class="blog-link">Pročitaj kako smo kombinovali prognozu i stanje zemljišta</span>
+                        </article>
+                        <article class="blog-card">
+                            <span class="blog-tag">Lešnik</span>
+                            <h4 class="blog-title">Postepena izgradnja plantaže kroz tri talasa sadnje</h4>
+                            <p class="blog-text">Umesto jednokratnog velikog ulaganja, zasad lešnika podigli smo u tri faze, uz prilagođavanje sortimenta prema reakciji tržišta i prvim otkupnim sezonama.</p>
+                            <span class="blog-link">Kako fazna gradnja smanjuje rizik investitora</span>
+                        </article>
+                        <article class="blog-card">
+                            <span class="blog-tag">Organizacija berbe</span>
+                            <h4 class="blog-title">Od stihijske do planirane berbe po blokovima</h4>
+                            <p class="blog-text">Preraspodelom radne snage i boljim označavanjem blokova skratili smo vreme između berbe i prijema robe, što je smanjilo oštećenja i reklamacije.</p>
+                            <span class="blog-link">Šta se promenilo u toku jedne sezone</span>
+                        </article>
+                        <article class="blog-card">
+                            <span class="blog-tag">Partnerstva</span>
+                            <h4 class="blog-title">Povratne informacije otkupljivača kao kompas</h4>
+                            <p class="blog-text">Redovni susreti sa kupcima pomažu nam da prilagodimo rezidbu i zaštitu tako da voćnjak prati potrebe skladištenja i pakovanja.</p>
+                            <span class="blog-link">Zašto slušamo hladnjače jednako kao i voćnjake</span>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="section section-soft">
+            <div class="container">
+                <div class="contact-layout">
+                    <div>
+                        <div class="section-kicker">Spremni za sledeći korak</div>
+                        <h2 class="section-title">Ispričajte nam priču svog voćnjaka</h2>
+                        <p class="section-subtitle">Bilo da imate parcelu koja tek čeka prve sadnice ili već rodni voćnjak koji želi više reda i sigurniji plasman, napišite nam nekoliko rečenica. Na osnovu toga pripremićemo predlog saradnje i okvirni plan koraka za narednu sezonu.</p>
+                        <div class="contact-points">
+                            <span>Želite da proverite da li je vaša parcela dobra za intenzivan zasad?</span>
+                            <span>Imate voćnjak, ali svaka sezona izgleda drugačije i teško planirate prihod?</span>
+                            <span>Treba vam tim koji će preuzeti operativu, a vama ostaviti strateške odluke?</span>
+                        </div>
+                        <div class="contact-actions">
+                            <button class="btn btn-primary open-contact">Otvorite kontakt formu</button>
+                            <button class="btn btn-ghost" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">Pogledaj još jednom usluge</button>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div>
+                            <div class="contact-label">Adresa plantaža i kancelarije</div>
+                            <div class="contact-info-item">AGRO ALFA TEAM D.O.O.<br>SIKARSKI PUT BB, PAK 421525, Sombor, Srbija</div>
+                        </div>
+                        <div>
+                            <div class="contact-label">Elektronska pošta</div>
+                            <div class="contact-info-item"><a class="contact-link" href="mailto:box@agroalfateam.pro">box@agroalfateam.pro</a></div>
+                        </div>
+                        <div>
+                            <div class="contact-label">Način saradnje</div>
+                            <div class="contact-info-item">Radimo sa vlasnicima zemljišta, investitorima i otkupljivačima koji žele dugoročnu i transparentnu organizaciju voćarskih zasada.</div>
+                        </div>
+                        <div>
+                            <div class="contact-label">Napomena</div>
+                            <div class="contact-info-item">U poruci nam ukratko napišite lokaciju parcele, postojeće kulture i šta želite da postignete u naredne tri godine.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-pill">A</div>
+                <span>AGRO ALFA TEAM D.O.O.</span>
+                <span>Voćarski partner iz Sombora.</span>
+            </div>
+            <div>© <span id="year"></span> AGRO ALFA TEAM D.O.O. Sva prava zadržana.</div>
+            <div class="footer-socials">
+                <div class="footer-pill">in</div>
+                <div class="footer-pill">fb</div>
+                <div class="footer-pill">ig</div>
+            </div>
+        </div>
+    </footer>
+</div>
+<div id="contactModal" class="modal">
+    <div class="modal-panel">
+        <div class="modal-header">
+            <h3 class="modal-title">Pošaljite nam detalje svog voćnjaka</h3>
+            <button class="modal-close" type="button">&times;</button>
+        </div>
+        <p class="modal-subtitle">Nakon što primimo vašu poruku, javimo se povratno putem e-pošte sa predlogom termina za online konsultaciju ili obilazak parcele.</p>
+        <form id="contactForm">
+            <div class="form-grid">
+                <div class="field-row">
+                    <div>
+                        <label class="field-label" for="name">Ime i prezime</label>
+                        <input class="field-input" id="name" name="name" type="text" required placeholder="Unesite svoje ime i prezime">
+                    </div>
+                    <div>
+                        <label class="field-label" for="email">E-mail adresa</label>
+                        <input class="field-input" id="email" name="email" type="email" required placeholder="primer@domen.rs">
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label" for="type">Šta vas najviše zanima</label>
+                    <select class="field-select" id="type" name="type" required>
+                        <option value="">Izaberite opciju</option>
+                        <option value="new-orchard">Planiranje novog zasada</option>
+                        <option value="existing-orchard">Unapređenje postojećeg voćnjaka</option>
+                        <option value="longterm-partner">Dugoročno partnerstvo i vođenje plantaže</option>
+                        <option value="other">Drugo (opišite u poruci)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="location">Lokacija zemljišta ili zasada</label>
+                    <input class="field-input" id="location" name="location" type="text" placeholder="Mesto, približna površina, glavne kulture">
+                    <div class="field-help">Što više informacija napišete, brže možemo pripremiti konkretan odgovor.</div>
+                </div>
+                <div>
+                    <label class="field-label" for="message">Kratko opišite svoju situaciju</label>
+                    <textarea class="field-textarea" id="message" name="message" required placeholder="Na primer: &quot;Imam 5 ha šljive kod Sombora, voćnjak je star 8 godina i želim da uvedem bolju organizaciju rezidbe i berbe.&quot;"></textarea>
+                </div>
+                <div class="field-checkbox-row">
+                    <input id="privacy" name="privacy" type="checkbox" required>
+                    <label for="privacy" class="field-help">Saglasan/na sam da AGRO ALFA TEAM D.O.O. koristi navedene podatke kako bi me kontaktirao u vezi sa navedenim upitom.</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span>Odgovaramo u roku od jedne do dve radne nedelje, u zavisnosti od sezone.</span>
+                <button class="btn btn-primary" type="submit">Pošalji poruku</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="successModal" class="modal">
+    <div class="modal-panel">
+        <div class="modal-header">
+            <h3 class="modal-title">Poruka je uspešno poslata</h3>
+            <button class="modal-close" type="button">&times;</button>
+        </div>
+        <div class="modal-success-icon">✓</div>
+        <div class="modal-success-text">Hvala što ste nam poverili priču svog voćnjaka.</div>
+        <div class="modal-success-subtext">Naš tim će detaljno pročitati vaš upit i odgovoriti putem e-pošte. Ako nam bude trebalo još informacija pre konkretne ponude, postavićemo vam nekoliko dodatnih pitanja.</div>
+        <div class="modal-footer">
+            <span>U međuvremenu možete ponovo pogledati naše usluge i priče iz voćnjaka.</span>
+            
+        </div>
+    </div>
+</div>
+<script>
+    const yearSpan = document.getElementById("year");
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+    const contactButtons = document.querySelectorAll(".open-contact");
+    const contactModal = document.getElementById("contactModal");
+    const successModal = document.getElementById("successModal");
+    const contactForm = document.getElementById("contactForm");
+    const closeButtons = document.querySelectorAll(".modal-close");
+    function openModal(modal) {
+        if (modal) {
+            modal.classList.add("active");
+        }
+    }
+    function closeModal(modal) {
+        if (modal) {
+            modal.classList.remove("active");
+        }
+    }
+    contactButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            openModal(contactModal);
+        });
+    });
+    closeButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const modal = button.closest(".modal");
+            closeModal(modal);
+        });
+    });
+    window.addEventListener("click", function (event) {
+        if (event.target.classList.contains("modal")) {
+            closeModal(event.target);
+        }
+    });
+    if (contactForm) {
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            closeModal(contactModal);
+            openModal(successModal);
+            contactForm.reset();
+        });
+    }
+</script>
+</body>
+</html>
